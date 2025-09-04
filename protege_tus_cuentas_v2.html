@@ -1,0 +1,321 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protege tus cuentas — Versión 2 (Fairy Tail)</title>
+  <style>
+    :root{
+      --bg1: #071028;
+      --bg2: #071b2b;
+      --card: rgba(255,255,255,0.03);
+      --muted: #b9c6d8;
+      --accent1:#60a5fa;
+      --accent2:#ffb86b;
+      --fairy:#e8f3ff;
+    }
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+    body{margin:0;background:radial-gradient(ellipse at top left,var(--bg1),var(--bg2));color:var(--fairy);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .wrap{width:100%;max-width:1100px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent1),#7dd3fc);display:flex;align-items:center;justify-content:center;font-weight:800;color:#07263a;box-shadow:0 8px 30px rgba(59,130,246,0.15)}
+    h1{margin:0;font-size:22px;letter-spacing:0.2px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:20px;box-shadow:0 10px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .card h2{margin:0 0 10px;font-size:16px}
+    ul.tips{padding-left:18px;margin:8px 0;color:var(--muted)}
+    ul.tips li{margin:8px 0}
+    .row{display:flex;gap:10px;align-items:center}
+    input[type=email], input[type=datetime-local], input[type=password]{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:inherit;width:100%}
+    button{padding:10px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent1),#3b82f6);color:#04263f;font-weight:700;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+    .small{font-size:13px;color:var(--muted)}
+    .saved{background:linear-gradient(90deg,#0ea5a3,#34d399);padding:10px;border-radius:8px;color:#04263f;font-weight:700;display:inline-block}
+    footer.small{margin-top:12px;color:var(--muted);font-size:12px}
+    .flex-col{display:flex;flex-direction:column;gap:8px}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .hint{font-size:12px;color:#c6d7ef;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px}
+    .file-actions button{width:100%}
+    pre{background:rgba(0,0,0,0.15);padding:10px;border-radius:8px;overflow:auto;color:var(--muted)}
+    .fairy-badge{font-size:12px;padding:6px 8px;border-radius:999px;background:linear-gradient(90deg,var(--accent2),#ffd1a8);color:#07263a;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+    .note{font-size:13px;color:#ffd3c7;background:rgba(255,200,200,0.02);padding:8px;border-radius:8px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr;}.logo{width:56px;height:56px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">FT</div>
+      <div>
+        <h1>Protege tus cuentas — Versión 2</h1>
+        <p class="lead">Consejos, guardado local, exportación cifrada y guía para backend. Con un toque mágico tipo Fairy Tail ✨</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <h2>Consejos esenciales (resumen rápido)</h2>
+        <ul class="tips">
+          <li>No compartas contraseñas ni códigos por redes o llamadas no verificadas.</li>
+          <li>Activa 2FA en tu correo y banca (Autenticación en dos pasos).</li>
+          <li>Usa contraseñas largas y un gestor de contraseñas.</li>
+          <li>Evita redes Wi‑Fi públicas para operaciones sensibles.</li>
+          <li>Verifica URLs (https y candado). Si dudas, entra desde el sitio oficial.</li>
+        </ul>
+
+        <h2 style="margin-top:18px">Explicación breve de funciones nuevas</h2>
+        <div class="small">
+          <strong>Exportación cifrada:</strong> podrás descargar un archivo .enc con tu correo cifrado con una contraseña que elijas. Solo tú podrás abrirlo con esa contraseña.<br>
+          <strong>Importación segura:</strong> subir el archivo .enc y descifrarlo en tu navegador para recuperar el correo.<br>
+          <strong>Guardar local:</strong> el correo sigue guardándose en tu navegador si lo deseas.<br>
+        </div>
+
+        <h2 style="margin-top:18px">Nota técnica: Backend (opcional)</h2>
+        <div class="hint">
+          Si quieres guardar en un servidor, lo ideal es enviar solo datos ya cifrados por el usuario (end-to-end). En el servidor guarda solo el archivo cifrado y metadatos no sensibles. Evita almacenar contraseñas en texto claro.
+        </div>
+
+        <h2 style="margin-top:18px">Consejo de mentor nerd</h2>
+        <div class="note">
+          Mantén siempre una copia offline cifrada y una copia en un gestor de contraseñas. El mejor escudo contra ladrones digitales es la redundancia segura.
+        </div>
+      </main>
+
+      <aside class="card">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <div>
+            <h2 style="margin:0">Tu correo — guardar y exportar</h2>
+            <div class="small">Guárdalo localmente o protégelo exportándolo cifrado.</div>
+          </div>
+          <div class="fairy-badge">Siempre recuerda a Fairy Tail</div>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="flex-col">
+          <label class="small">Correo principal</label>
+          <input id="emailInput" type="email" placeholder="tucorreo@ejemplo.com" />
+
+          <div class="row">
+            <button id="saveBtn">Guardar en este dispositivo</button>
+            <button id="clearBtn" class="ghost" type="button">Borrar todo</button>
+          </div>
+
+          <div style="height:8px"></div>
+
+          <label class="small">Exportar cifrado (descarga .enc)</label>
+          <input id="exportPass" type="password" placeholder="Contraseña para cifrar (mín 8 chars)" />
+          <div class="controls file-actions">
+            <button id="exportBtn" type="button">Exportar y descargar</button>
+            <button id="exportCopy" class="ghost" type="button">Generar y copiar texto cifrado</button>
+          </div>
+
+          <div style="height:6px"></div>
+
+          <label class="small">Importar archivo cifrado</label>
+          <input id="fileInput" type="file" accept=".enc" />
+          <input id="importPass" type="password" placeholder="Contraseña para descifrar" />
+          <div class="controls">
+            <button id="importBtn" type="button" class="ghost">Importar y descifrar</button>
+            <button id="copyBtn" class="ghost" type="button">Copiar correo</button>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div id="savedBox" class="small"></div>
+          <div id="status" class="small" style="margin-top:6px"></div>
+        </div>
+
+        <footer class="small" style="margin-top:12px">
+          Privacidad: las operaciones de cifrado/descifrado ocurren en tu navegador. No envíes contraseñas a terceros.
+        </footer>
+      </aside>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="card">
+      <h2>Guía técnica rápida para backend (opcional)</h2>
+      <pre>
+Recomendación:
+1) El cliente cifra localmente (ej. AES-GCM) y sube el blob cifrado al servidor.
+2) El servidor solo almacena el blob cifrado y metadatos mínimos (fecha, etiqueta).
+3) Para recuperar, el cliente descarga el blob y lo descifra en su navegador con su contraseña.
+4) Nunca almacenes contraseñas en texto claro ni envíes contraseñas al servidor.
+Tecnologías sugeridas:
+- API REST simple (Node/Express) con almacenamiento en S3 o base de datos de objetos.
+- HTTPS obligatorio; límites de tamaño y control de acceso.
+      </pre>
+    </div>
+
+  </div>
+
+<script>
+  // LocalStorage keys
+  const KEY_EMAIL = 'miCorreoProtegido_v2';
+  const emailInput = document.getElementById('emailInput');
+  const saveBtn = document.getElementById('saveBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const status = document.getElementById('status');
+  const savedBox = document.getElementById('savedBox');
+  const exportBtn = document.getElementById('exportBtn');
+  const exportCopy = document.getElementById('exportCopy');
+  const exportPass = document.getElementById('exportPass');
+  const fileInput = document.getElementById('fileInput');
+  const importBtn = document.getElementById('importBtn');
+  const importPass = document.getElementById('importPass');
+  const copyBtn = document.getElementById('copyBtn');
+
+  function showStatus(msg, ok=true){
+    status.textContent = msg;
+    status.style.color = ok ? '#9bd6ff':'#ffb4ab';
+  }
+
+  function renderSaved(){
+    const saved = localStorage.getItem(KEY_EMAIL);
+    if(saved){
+      savedBox.innerHTML = '<div class="saved">'+saved+'</div>';
+      emailInput.value = saved;
+    } else {
+      savedBox.innerHTML = '<div class="small">No hay correo guardado.</div>';
+      emailInput.value = '';
+    }
+  }
+
+  renderSaved();
+
+  saveBtn.addEventListener('click', ()=>{
+    const v = emailInput.value.trim();
+    if(!v) return showStatus('Escribe un correo válido.', false);
+    localStorage.setItem(KEY_EMAIL, v);
+    renderSaved();
+    showStatus('Correo guardado localmente.');
+  });
+
+  clearBtn.addEventListener('click', ()=>{
+    localStorage.removeItem(KEY_EMAIL);
+    renderSaved();
+    showStatus('Datos borrados del navegador.');
+  });
+
+  copyBtn.addEventListener('click', async ()=>{
+    const s = localStorage.getItem(KEY_EMAIL);
+    if(!s) return showStatus('No hay correo para copiar.', false);
+    try{ await navigator.clipboard.writeText(s); showStatus('Correo copiado al portapapeles.'); }
+    catch(e){ showStatus('Error al copiar.', false); }
+  });
+
+  // --- Crypto helpers using Web Crypto API ---
+  async function deriveKey(password, salt, keyLen=256){
+    const enc = new TextEncoder();
+    const passKey = await crypto.subtle.importKey('raw', enc.encode(password), {name:'PBKDF2'}, false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      {name:'PBKDF2', salt: salt, iterations: 250000, hash:'SHA-256'},
+      passKey,
+      {name:'AES-GCM', length: keyLen},
+      true,
+      ['encrypt','decrypt']
+    );
+    return key;
+  }
+
+  function str2ab(str){ return new TextEncoder().encode(str); }
+  function ab2str(buf){ return new TextDecoder().decode(buf); }
+  function buf2b64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+  function b642buf(b64){ return Uint8Array.from(atob(b64), c=>c.charCodeAt(0)); }
+
+  async function encryptJSON(obj, password){
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const key = await deriveKey(password, salt);
+    const data = str2ab(JSON.stringify(obj));
+    const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, data);
+    // bundle salt, iv, ciphertext as base64
+    return JSON.stringify({
+      v:1,
+      salt: buf2b64(salt.buffer),
+      iv: buf2b64(iv.buffer),
+      ct: buf2b64(cipher)
+    });
+  }
+
+  async function decryptJSON(bundleStr, password){
+    const bundle = JSON.parse(bundleStr);
+    if(!bundle.v) throw new Error('Formato no válido');
+    const salt = b642buf(bundle.salt);
+    const iv = b642buf(bundle.iv);
+    const ct = b642buf(bundle.ct);
+    const key = await deriveKey(password, salt);
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct);
+    return JSON.parse(ab2str(plain));
+  }
+
+  // Export (download) encrypted file
+  exportBtn.addEventListener('click', async ()=>{
+    const email = localStorage.getItem(KEY_EMAIL);
+    if(!email) return showStatus('Primero guarda un correo.', false);
+    const pass = exportPass.value;
+    if(!pass || pass.length < 8) return showStatus('La contraseña debe tener al menos 8 caracteres.', false);
+    showStatus('Cifrando y preparando descarga...');
+    try{
+      const bundle = await encryptJSON({email}, pass);
+      const blob = new Blob([bundle], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mi_correo_protegido.enc';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showStatus('Archivo cifrado descargado: mi_correo_protegido.enc');
+    }catch(e){
+      console.error(e);
+      showStatus('Error durante el cifrado.', false);
+    }
+  });
+
+  // Export: generate and copy text of encrypted content
+  exportCopy.addEventListener('click', async ()=>{
+    const email = localStorage.getItem(KEY_EMAIL);
+    if(!email) return showStatus('Primero guarda un correo.', false);
+    const pass = exportPass.value;
+    if(!pass || pass.length < 8) return showStatus('La contraseña debe tener al menos 8 caracteres.', false);
+    showStatus('Cifrando...');
+    try{
+      const bundle = await encryptJSON({email}, pass);
+      await navigator.clipboard.writeText(bundle);
+      showStatus('Texto cifrado copiado al portapapeles. Pégalo en un archivo .enc si quieres.');
+    }catch(e){ console.error(e); showStatus('Error durante cifrado o copia.', false); }
+  });
+
+  // Import (upload file) and decrypt
+  importBtn.addEventListener('click', async ()=>{
+    const file = fileInput.files[0];
+    if(!file) return showStatus('Selecciona un archivo .enc para importar.', false);
+    const pass = importPass.value;
+    if(!pass || pass.length < 8) return showStatus('Ingresa la contraseña para descifrar.', false);
+    showStatus('Descifrando archivo...');
+    try{
+      const txt = await file.text();
+      const obj = await decryptJSON(txt, pass);
+      if(obj.email){
+        localStorage.setItem(KEY_EMAIL, obj.email);
+        renderSaved();
+        showStatus('Archivo descifrado. Correo importado y guardado localmente.');
+      } else showStatus('El archivo no contiene el formato esperado.', false);
+    }catch(e){
+      console.error(e);
+      showStatus('Error al descifrar (contraseña incorrecta o archivo corrupto).', false);
+    }
+  });
+
+  // allow pasting raw bundle into prompt (convenience)
+  // Also allow user to paste the encrypted text into a prompt and decrypt (not shown as UI button to avoid clutter).
+  // For advanced users: open console and use decryptJSON(bundle, password).
+
+</script>
+</body>
+</html>
